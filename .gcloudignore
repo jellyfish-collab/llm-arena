@@ -1,0 +1,11 @@
+# Files that must never be uploaded to Cloud Build.
+.git
+.gitignore
+.gcloudignore
+node_modules
+.next
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo

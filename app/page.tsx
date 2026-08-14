@@ -44,13 +44,16 @@ export default function Home() {
 
   async function saveKey(event: FormEvent<HTMLFormElement>, provider: "gemini" | "openai") {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    // React event properties are not reliable after awaiting a network request.
+    // Keep the form element itself before the first await.
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const apiKey = String(form.get("apiKey") ?? "");
     setBusy(true); setError("");
     try {
       const result = await apiFetch("/api/keys", { method: "POST", body: JSON.stringify({ provider, apiKey }) });
       setKeys((state) => ({ ...state, [provider]: result }));
-      event.currentTarget.reset();
+      formElement.reset();
       await loadModels(provider);
     } catch (err) { setError(message(err)); } finally { setBusy(false); }
   }
