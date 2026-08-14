@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Every application data operation goes through the authenticated Cloud Run API.
+    // The browser must never read encrypted API keys or comparison mappings directly.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
